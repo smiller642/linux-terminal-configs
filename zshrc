@@ -7,7 +7,7 @@ export ZSH="/home/smiller/.oh-my-zsh"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="bureau"
+ZSH_THEME="gnzh"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -104,3 +104,6 @@ export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 source /usr/local/bin/virtualenvwrapper.sh
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+alias ls='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first'
+alias ls='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first -la --git -h'
