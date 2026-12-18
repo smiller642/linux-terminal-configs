@@ -1,0 +1,85 @@
+### General Settings ###
+# 256-color support
+set -g default-terminal "screen-256color"
+# scrollback buffer
+set -g history-limit 1000000
+# Mouse support
+set -g mouse on
+# Keep window numbers sequential
+set -g renumber-windows on
+# Vim mode switching delay 
+set -s escape-time 0
+# Tmux message display duration
+set -g display-time 4000
+# Focus events enabled for terminals that support them
+set -g focus-events on
+# Set terminal title
+set-option -g set-titles on
+set-option -g set-titles-string "#S / #W"
+
+### Prefix Key ###
+set -g prefix `
+unbind C-b
+bind ` send-prefix
+
+### fzf keybind ###
+unbind F
+set -g @tmux-fzf-launch-key 'F'
+
+### Reload Tmux Config ###
+bind r source-file ~/.tmux.conf \; display-message "Tmux config reloaded!"
+
+### Window and Pane management
+# Synchronise panes (PREFIX S)
+bind S set-window-option synchronize-panes
+
+### Status Bar ###
+set -g status on
+set -g status-interval 5
+set -g status-justify centre
+
+# Status bar colours
+set -g status-bg colour235
+set -g status-fg yellow
+
+# Left: hostname
+set -g status-left-length 70
+set -g status-left "#[fg=green]: #h :"
+
+# Right: session, window, pane, date/time
+set -g status-right-length 60
+set -g status-right "#[fg=blue]#S:#I.#P #[fg=yellow]:: %d %b %Y %H:%M"
+
+### Copy &/or Paste ###
+set-window-option -g mode-keys vi
+
+# Begin selection with 'v'
+bind -T copy-mode-vi v send -X begin-selection
+
+# "Yank" selection with 'y'
+bind -T copy-mode-vi y send -X copy-selection-and-cancel
+
+# coffee.tmux settings
+source-file ~/.local/share/coffee/coffee.tmux
+
+### Tmux Plugins (Managed with TPM)
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/fzf'
+set -g @plugin 'sainnhe/tmux-fzf'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @plugin 'tmux-plugins/tmux-logging'
+set -g @plugin 'tmux-plugins/tmux-yank' 
+set -g @plugin 'tmux-plugins/tmux-sensible'
+
+# Tmux resurrect general settings
+set -g @resurrect-capture-pane-contents 'on'
+
+# Tmux continuum general settings
+set -g @continuum-boot 'on'
+set -g @continuum-restore 'on'
+set -g @continuum-save-interval '60'
+set -g status-left 'Continuum status: #{continuum_status}'
+
+#Initialise TPM
+run '~/.tmux/plugins/tpm/tpm'
